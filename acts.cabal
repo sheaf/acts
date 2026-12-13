@@ -65,7 +65,7 @@ common common
         finitary
           >= 1.2.0.0 && < 2.3
       , finite-typelits
-          >= 0.1.4.2 && < 0.2.2
+          >= 0.1.4.2 && < 0.3
 
   default-language:
       Haskell2010
@@ -91,7 +91,7 @@ library
       Data.Act
 
   build-depends:
-      deepseq >= 1.4.4.0 && < 1.6
+      deepseq >= 1.4.4.0 && < 1.7
 
 
 library acts-examples
