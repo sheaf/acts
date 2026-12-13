@@ -1,5 +1,12 @@
 # Changelog for package `acts`
 
+## 0.4.0.0 ( December 13th, 2026 )
+
+* Restrict `instance Torsor g ( Finitely a )` to the group `Sum ( Finite n )`
+  to avoid overlap with the `Torsor g g` instance.
+
+  No impact unless the `finitary` flag is enabled.
+
 ## 0.3.1.2 ( February 03, 2025 )
 
 * Bump upper bounds on `base`, `deepseq`, `finitary`, and `finite-typelits`

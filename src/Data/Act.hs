@@ -197,7 +197,7 @@ instance ( Group g, Act g a ) => Act g ( Endo a ) where
 -- we would have gotten the error messages:
 --
 -- > * No instance for (Act (Sum (Finite 3)) (Finite 4))
--- > * No instance for (Torsor (Sum (Finite 3)) (Finite 4))
+-- > * Couldn't match type '3' with '4'
 --
 newtype Finitely a = Finitely { getFinitely :: a }
   deriving stock   ( Show, Read, Data, Generic, Generic1 )
@@ -209,8 +209,8 @@ instance ( Semigroup s, Act    s ( Finite n ), Finitary a, n ~ Cardinality a )
         => Act    s ( Finitely a ) where
   act s = Finitely . fromFinite . act s . toFinite . getFinitely
 -- | Torsor for a type using its 'Finitary' instance.
-instance ( Group     g, Torsor g ( Finite n ), Finitary a, n ~ Cardinality a )
-      => Torsor g ( Finitely a ) where
+instance ( Finitary a, n ~ Cardinality a )
+      => Torsor ( Sum ( Finite n ) ) ( Finitely a ) where
   Finitely x --> Finitely y = toFinite x --> toFinite y
 #endif
 
